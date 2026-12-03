@@ -1,0 +1,32 @@
+## 1. Assigning
+
+- [x] 1.1 Add `ISSUE_OWNER` to `config.ts`, default `natea`, lowercased; add `assignees` to `GitHubIssue`, and `addAssignee` and `removeAssignee` to `GitHub`, which use `strict` and return who is assigned; extend the fake's issues with `assignees`, and the fake with both calls, and with people it won't assign
+- [x] 1.2 Add `bridge/src/assignment.ts`, with `holdBy`: one change at a time per issue; add, check the answer, then remove; compare logins without regard to case; log failures and never throw
+- [x] 1.3 Add tests calling `holdBy` directly for "Someone added by hand", "The old holder can't be removed" and "Two changes at once"
+
+## 2. When the holder changes
+
+- [x] 2.1 Build `holdBy` into `Bridge`, `RunWatcher` and `QuestionRelay`, in `main.ts`, `deploy/spark/retry-spec.ts`, `deploy/spark/republish-draft.ts` and the tests' harness, and call it from the places the design lists
+- [x] 2.2 Add tests for "A new issue", "Ready to write up", "A reply starts clarify", "A run resumed after a restart", "A reply answers a waiting question", "A draft is published", "Triage parks it" and "A different issue owner"
+- [x] 2.3 Add tests for "The agent couldn't start", "The agent stopped", "No usable result", "A draft that can't be published", "A suggested step refused", "An answer that can't be taken", "A question that's gone" and "A question only Nate can answer"
+- [x] 2.4 Add tests for "Triage asks a question", "Clarify asks again", "A spec run sends it back", "A run waits on a question", "A reply that doesn't fit", "A question already posted", "The issue owner submitted it", "Someone GitHub won't assign" and "GitHub refuses the change"
+- [x] 2.5 Assign in catch-up, last and on a fresh list, including when there is no task tracker, only what has nobody, skipping pull requests, issues the bridge created and other states; add tests for "Issues from before this change", "A question waiting", "Waiting on the submitter", "A run still going", "Assigned by hand" and "Parked, sub-issues and pull requests"
+
+## 3. Docs
+
+- [x] 3.1 Add `holder`, `issue owner` and `submitter` to `docs/dictionary.md`, and the new step to its `catch-up`; add `ISSUE_OWNER` and a section on assignment to `bridge/README.md`; replace its "Nobody on the list needs write access" with what they need and can now do, and its `<mark's GitHub username>` with `sam`
+- [x] 3.2 Correct `add-issue-task-tracking`'s "Only write access can push one, which today means Nate's account" (`design.md`); correct `add-spec-runs`' record that `main` has a working ruleset, and record Nate's answer to this change's open question, in its `tasks.md` task 4.1 and in its `design.md` under "Branch protection", "Risks" and "Open Questions"
+  - Nate answered on 9 November 2026, with his G4: option C, recorded in `add-spec-runs`' task 4.1 and design. The ruleset records now say it targeted no branches until 9 November 2026, when it was pointed at `~DEFAULT_BRANCH` with no bypass during `add-build-runs`.
+- [x] 3.3 Update `docs/plan.md`, which says what is deployed, and the line in `docs/discussion.md`'s header that says Alex and Sam need no write access
+
+## 4. Live check
+
+- [x] 4.1 With Nate's go-ahead, deploy; check that issues 9, 11 and 13 are assigned to Nate and 5 and 6 aren't; call `POST /issues/9/assignees` for `alex` while Alex isn't a collaborator, and check that the answer leaves `alex` out and the issue stays with Nate
+  - 9 November 2026, with Nate's go-ahead: the database was backed up to `~/.intentable/bridge-before-assignment.db`, `main` (0f1cc88) deployed with `setup.sh` and the bridge restarted; its start line names `issue owner: natea`. Catch-up assigned #9, #11 and #13 to `natea` and left parked #5 and #6 with nobody; #25, triaged after the deploy, went to `natea` too. Alex had already accepted Nate's invitation, so the unassignable check used `sam`, whose invitation was pending: `POST /issues/9/assignees` answered with `natea` only, and #9 stayed with Nate.
+- [x] 4.2 At Nate's word, point ruleset 26405745 at the default branch with no bypass; check that `GET /rules/branches/main` lists both rules, and that the ruleset still reports `current_user_can_bypass: never`
+  - 9 November 2026: done at Nate's request during `add-build-runs`, before this change was built. Checked again after the merge: `rules/branches/main` lists `deletion` and `non_fast_forward`, and the ruleset targets `~DEFAULT_BRANCH` with no bypass and `current_user_can_bypass: never`.
+- [x] 4.3 At Nate's word, apply Nate's answer to the open question; for option C, push `CODEOWNERS` to `main` first, which runs CI and deploys, and check `GET /codeowners/errors`; if it adds a ruleset, check that it reports `current_user_can_bypass: always`. Don't push to `main` just to test this; the next real merge to `main` is the check that a direct push still works, and if a rule blocks it, report that to Nate, who decides whether to undo it
+  - 9 November 2026, Nate's answer was option C: `.github/CODEOWNERS` (`* @natea`) pushed to the fork's `main` (08ab056), with no errors from `GET /codeowners/errors`; ruleset 26916637 "Pull requests to main need Nate's review" targets `~DEFAULT_BRANCH`: a pull request with one approval, approvals dismissed on a new push, code-owner review, and repository admins bypassing it (`current_user_can_bypass: always`). `rules/branches/main` lists `deletion`, `non_fast_forward` and `pull_request`. The next real merge to `main` is the check that Nate's direct push still works.
+- [x] 4.4 At Nate's word, and only after 4.2 and 4.3, check that the intake list still holds `alex` and `sam`, and invite both with write access; once one accepts, check on a real issue from them that it is assigned to them at a question and back to Nate at their reply
+  - 9 November 2026: Nate invited `alex` and `sam` himself, before 4.3 was applied; Alex accepted first, so for a few minutes she had write access with no pull-request rule on `main`. Sam's invitation is pending. The intake list still holds both. Still to check: on a real issue from one of them, that it is assigned to them at a question and back to Nate at their reply.
+  - Checked 11 November 2026 on Sam's issue #29 (10 November): at the triage question (19:12 UTC) it moved to `state:needs-info` and was assigned to `sam` with `natea` unassigned; at Sam's reply (19:28) it was assigned back to `natea` with `sam` unassigned. Sam has since accepted the invitation.

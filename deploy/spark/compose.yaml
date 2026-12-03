@@ -1,0 +1,22 @@
+# Fabro's server on the Spark, the way Fabro's docs prescribe: one container, one replica,
+# state in a named volume, the version pinned. Docker starts it at boot and restarts it on
+# failure. It listens on 127.0.0.1 only; Nate reaches its web UI over the tailnet (port 8444).
+name: intentable-fabro
+
+services:
+  fabro:
+    image: ghcr.io/fabro-sh/fabro:0.400.0-nightly.0
+    restart: unless-stopped
+    # FABRO_DEV_TOKEN and SESSION_SECRET, made by setup.sh, mode 600, never in this repo.
+    env_file: ${HOME}/.intentable/fabro.env
+    environment:
+      # setup.sh sets it to this machine's tailnet address on port 8444.
+      FABRO_WEB_URL: ${FABRO_WEB_URL:?run compose through setup.sh, which sets FABRO_WEB_URL}
+    ports:
+      - "127.0.0.1:32276:32276"
+    volumes:
+      - fabro-storage:/storage
+    # No Docker socket: every sandbox runs on Daytona, so the container needs no host access.
+
+volumes:
+  fabro-storage:

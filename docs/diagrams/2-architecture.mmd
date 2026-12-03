@@ -1,0 +1,31 @@
+flowchart TD
+  GH["GitHub issue or comment"] -->|"webhook through Tailscale Funnel"| BR
+  subgraph HOST["DGX Spark, the test host; Render or Railway may come later"]
+    BR["intentable bridge: GitHub events to Fabro runs and answers"]
+    subgraph FAB["Fabro server in Docker"]
+      API["REST API: runs, questions, answers, run files"]
+      WF["Workflows in the repo: triage, clarify, spec; build to come"]
+      UI["Web UI over Nate's tailnet"]
+    end
+    DASH["intentable dashboard, not built"]:::opt
+    HX["Intake MCP or Hexis, later"]:::opt
+  end
+  BR -->|"fabro run with issue inputs"| API
+  BR -->|"answer questions"| API
+  API --> WF
+  WF --> SBX
+  subgraph DT["Daytona sandbox, one per run"]
+    SBX["Claude Code via ACP, openspec, Impeccable; pushes nothing"]
+    PRV["Django and throwaway Postgres for previews, not built"]:::opt
+  end
+  SBX -.-> PRV
+  PRV -.->|"signed preview URL, up to 24h"| BR
+  API -->|"the run's proposal files"| BR
+  BR -->|"questions, results, sketches as comments"| GH
+  BR -->|"commit the draft"| DRAFT["change/name branch on the fork"]
+  DRAFT -->|"push runs Spek and thumbnails"| GHP["GitHub Pages: Spek pages, sketches, thumbnails"]
+  GHP -->|"links and images in the comment"| GH
+  DASH -.-> GHP
+  HX -.-> GH
+  classDef default fill:#EEEDFE,stroke:#534AB7,color:#26215C
+  classDef opt fill:#FAEEDA,stroke:#854F0B,color:#412402,stroke-dasharray:4 3

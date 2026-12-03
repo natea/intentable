@@ -1,0 +1,19 @@
+stateDiagram-v2
+  direction LR
+  [*] --> triage: issue opened
+  triage --> needs_info: clarity below 4
+  needs_info --> needs_info: question and answer
+  needs_info --> spec_review: clarity 4 or more
+  triage --> spec_review: clarity 4 or more
+  spec_review --> needs_info: spec run asks a question
+  spec_review --> needs_design: needs-design
+  needs_design --> spec_review: sketch picked
+  spec_review --> building: Nate confirms G2
+  building --> awaiting_merge: PR opened, preview spinning up
+  awaiting_merge --> preview_ready: preview up, links posted
+  preview_ready --> merged: Nate merges the PR
+  awaiting_merge --> merged: merged with no preview
+  merged --> deployed: Render deploys the merge commit
+  deployed --> [*]: issue closed, live comment
+  triage --> parked: artifact issue
+  parked --> [*]

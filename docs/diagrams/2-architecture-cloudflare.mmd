@@ -1,0 +1,25 @@
+flowchart TD
+  GH["GitHub issue or comment"] -->|"webhook"| AG
+  subgraph CF["Cloudflare account, Workers Paid"]
+    AG["Agents SDK worker: one Durable Object per issue"]
+    WAI["Workers AI: cheap triage and labels"]
+    AIG["AI Gateway: holds the Anthropic key"]
+    WF["Workflow: spec, gates, build steps"]
+    SBX["Sandbox container: repo, openspec, Claude Code, tests"]
+    R2["R2: sketches, specs, run logs"]
+    DASH["intentable dashboard"]
+    MCP["McpAgent: intake MCP, later"]:::opt
+  end
+  AG --> WAI
+  AG --> WF
+  WF --> SBX
+  SBX --> AIG
+  SBX -->|"push branch, open PR"| GHPR["GitHub PR"]
+  SBX --> R2
+  R2 --> DASH
+  AG --> DASH
+  MCP -.-> AG
+  WF -.->|"wait for approval"| HUMAN["Nate, Alex, Sam"]
+  GHPR --> RENDER["Render PR preview"]
+  classDef default fill:#EEEDFE,stroke:#534AB7,color:#26215C
+  classDef opt fill:#FAEEDA,stroke:#854F0B,color:#412402,stroke-dasharray:4 3

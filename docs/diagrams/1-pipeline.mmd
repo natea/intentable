@@ -1,0 +1,26 @@
+flowchart TD
+  A["Alex or Sam opens a GitHub issue"]:::human --> W["Webhook to the intentable bridge, which starts a Fabro run"]
+  W --> T{"Triage: type and clarity labels"}
+  T -->|"clarity below 4"| C["Clarify loop, one question at a time"]
+  C <-->|"comments"| Q["Alex or Sam answers"]:::human
+  C -->|"clarity 4 or more"| S
+  T -->|"clarity 4 or more"| S["Spec: openspec propose and 3 reviewers"]
+  S --> D{"needs-design?"}
+  S -->|"needs another answer"| C
+  D -->|"yes"| I["Impeccable sketches A, B, C in the proposal"]
+  I --> DR
+  D -->|"no"| DR["Bridge commits the draft and comments on the issue"]
+  DR --> G2["Gate G2: Nate confirms proposal"]:::nate
+  G2 --> PK{"Not built yet: has sketches?"}:::later
+  PK -->|"yes"| P["Alex or Sam picks one"]:::human
+  P --> B
+  PK -->|"no"| B["Not built yet: build in a Daytona sandbox, apply, refactor, PR"]:::later
+  B --> R["Not built yet: Fabro preview URL from the sandbox"]:::later
+  R --> L["Alex or Sam: looks right?"]:::human
+  L -->|"not quite"| B
+  L -->|"yes"| G4["Gate G4: Nate confirms, archive, merge"]:::nate
+  G4 --> X["Deploy to production"]
+  classDef default fill:#EEEDFE,stroke:#534AB7,color:#26215C
+  classDef human fill:#E1F5EE,stroke:#0F6E56,color:#04342C
+  classDef later fill:#F1EFE8,stroke:#5F5E5A,color:#2C2C2A,stroke-dasharray:4 3
+  classDef nate fill:#FAECE7,stroke:#993C1D,color:#4A1B0C

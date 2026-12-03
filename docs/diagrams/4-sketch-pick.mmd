@@ -1,0 +1,29 @@
+sequenceDiagram
+  participant SB as Daytona sandbox
+  participant FB as Fabro
+  participant BR as intentable bridge
+  participant FK as Draft branch and Pages
+  participant GH as GitHub issue
+  participant S as Alex or Sam
+  SB->>SB: Impeccable writes sketches a, b, c and options.json
+  SB->>SB: reviewers read the proposal, up to 5 rounds
+  SB->>FB: the run ends, leaving its files on record
+  FB->>BR: run succeeded
+  BR->>FB: read the run's proposal files
+  BR->>FK: commit the draft to change/name
+  FK->>FK: Spek publishes the page, sketches and thumbnails
+  BR->>FK: wait until the page and thumbnails are live
+  BR->>GH: comment with A, B, C thumbnails, why, risk and the question
+  alt feedback ("C, but…")
+    S->>GH: comment with changes
+    BR->>FB: revision run on change/name, with the feedback
+    BR->>FK: commit the revision on top of the draft, keeping the replaced round as round-n files
+    BR->>GH: comment with the refined sketch: reply c to use it
+    BR->>GH: edit the round's comment to point at its kept sketches
+  else a bare letter
+    S->>GH: reply c
+    BR->>BR: record the pick
+  end
+  Note over BR,GH: after G2, the pick moves the issue to building and starts the build with picked_design
+  Note over BR,S: Nate's G2 doesn't wait for the pick, but design work does
+  Note over FK,GH: kept rounds stay viewable on Pages and are never offered for picking

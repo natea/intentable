@@ -1,0 +1,16 @@
+# The intentable bridge, as a systemd user service for natea on the Spark.
+# setup.sh installs it; cutover.sh enables and starts it. With lingering on, it starts at
+# boot with nobody logged in, and systemd restarts it when it exits with a failure.
+[Unit]
+Description=intentable bridge: GitHub issues to Fabro runs
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=%h/intentable/bridge
+ExecStart=%h/.bun/bin/bun src/main.ts
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
