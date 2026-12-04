@@ -69,7 +69,7 @@ and aborts ("current spec contains scenario(s) not present in the modified block
 non-zero exit. To rename or retire scenarios, write the delta as `REMOVED` (with Reason and
 Migration) plus `ADDED` under a new requirement name. And **gate the archive commit on the
 archive's exit status**: chained with `;`, an aborted archive is followed by an empty or
-misleading commit. Observed 2026-09-12 in Cosmo: a commit titled "Archive" that moved
+misleading commit. Observed 2026-09-12 in another project: a commit titled "Archive" that moved
 nothing reached main before the abort was noticed.
 
 ## G5 — Then open the PR

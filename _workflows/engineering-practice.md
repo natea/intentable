@@ -102,6 +102,6 @@ the project will ever have.
 
 Metadata outlives the arrangement it was written under. A collaborator or a second agent
 arrives, and a label reading "Set aside by the owner" either excludes them or gets reinterpreted
-silently. That label was on the Cosmo repository until it was rewritten as "Set aside by a
+silently. That label was on another project's repository until it was rewritten as "Set aside by a
 maintainer". Written generically from the start, nothing needs rewriting when a second
 person joins.

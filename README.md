@@ -24,7 +24,7 @@ The full design is in [docs/plan.md](docs/plan.md), and the diagrams are in [doc
 
 - **Alex and Sam** open issues, answer questions, give feedback on sketches, and pick one.
 - **Nate**, the owner, confirms proposals (G2) and implementations (G4), merges and deploys.
-- **A fellow builder** contributed the change-cycle skills and rules the loop is built on.
+- **Igor Sereda** wrote the change-cycle skills and rules the loop is built on (`_workflows/`, `_design_rules/` and the `dev-*` skills).
 - **The agent** does the rest: triage, questions, proposals, reviews, sketches, code and pull requests.
 
 Only people on the intake list can start runs. Anyone else can comment, and the bridge ignores them.
@@ -93,4 +93,4 @@ The open changes are under [`openspec/changes/`](openspec/changes/), and [docs/p
 
 ## License
 
-intentable is licensed under the [Apache License 2.0](LICENSE). The OpenSpec commands and skills in `.claude/` come from [OpenSpec](https://github.com/Fission-AI/OpenSpec) and keep its MIT license; see [NOTICE](NOTICE).
+intentable is licensed under the [Apache License 2.0](LICENSE). The OpenSpec commands and skills in `.claude/` come from [OpenSpec](https://github.com/Fission-AI/OpenSpec) and keep its MIT license; see [NOTICE](NOTICE). The change-cycle workflows, design rules and `dev-*` skills are by Igor Sereda, used with permission.

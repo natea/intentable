@@ -49,7 +49,6 @@ The loop can recurse and keep improving itself without a developer at the termin
 **Next steps from the meeting:**
 - Archive reminder in AGENTS.md.
 - Review the cycle skill for anything specific to its first project.
-- Connect with Eugene about curated NYC jazz discovery.
 
 ## 2. Decisions Nate made (in order)
 
