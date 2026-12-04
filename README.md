@@ -36,7 +36,7 @@ Only people on the intake list can start runs. Anyone else can comment, and the 
 | [`bridge/`](bridge/) | The bridge: TypeScript on Bun. It receives GitHub's webhooks, starts and watches Fabro runs, relays questions, publishes drafts, records G2, opens build PRs and keeps labels, assignees and sub-issues in step. [bridge/README.md](bridge/README.md) is the full reference. |
 | [`deploy/spark/`](deploy/spark/) | How Fabro and the bridge run on the DGX Spark: the Compose file, the systemd unit, setup and cutover scripts, and the owner's recovery commands (`retry-spec.ts`, `retry-revision.ts`, `retry-build.ts`, `republish-draft.ts`, `republish-build.ts`, `check-run.ts`). |
 | [`openspec/`](openspec/) | intentable's own living specs (`specs/`), and its changes, open and archived (`changes/`). |
-| [`docs/`](docs/) | The plan, the dictionary, the diagrams and earlier discussion. |
+| [`docs/`](docs/) | The plan, the dictionary and the diagrams. |
 | [`site/`](site/) | The landing page at intentable.app, deployed to Cloudflare Workers. |
 | [`_workflows/`](_workflows/), [`_design_rules/`](_design_rules/) | The rules every change follows: git and gates, handoffs, engineering practice and refactoring. |
 | [`.claude/`](.claude/) | The OpenSpec commands and the change-cycle skills. |
